@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container{
+      width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2{
+      text-align: center;
+      color: #333;
+    }
+
+    input{
+      width: 70%;
+      padding: 10px;
+      margin-right: 10px;
+    }
+
+    button{
+      padding: 10px 15px;
+      border: none;
+      background-color: blue;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    button:hover{
+      background-color: darkblue;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    table, th, td{
+      border: 1px solid black;
+    }
+
+    th, td{
+      padding: 10px;
+      text-align: center;
+    }
+
+    .delete-btn{
+      background-color: red;
+    }
+
+    .delete-btn:hover{
+      background-color: darkred;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Student Management System</h2>
+
+    <!-- Input Form -->
+    <input type="text" id="studentName" placeholder="Enter Student Name">
+    <button id="addBtn">Add Student</button>
+
+    <!-- Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Sr. No.</th>
+          <th>Student Name</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="studentTableBody">
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // Empty array
+    let students = [];
+
+    // Button Event Listener
+    document.getElementById("addBtn").addEventListener("click", function () {
+
+      let studentInput = document.getElementById("studentName");
+      let name = studentInput.value.trim();
+
+      // Validation
+      if(name === ""){
+        alert("Please enter student name");
+        return;
+      }
+
+      // Create Object
+      let student = {
+        id: students.length + 1,
+        name: name
+      };
+
+      // Store object in array
+      students.push(student);
+
+      // Update Table
+      displayStudents();
+
+      // Clear Input Field
+      studentInput.value = "";
+    });
+
+    // Display Function
+    function displayStudents(){
+
+      let tableBody = document.getElementById("studentTableBody");
+
+      // Clear old data
+      tableBody.innerHTML = "";
+
+      // Loop through array
+      students.forEach((student, index) => {
+
+        let row = `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${student.name}</td>
+            <td>
+              <button class="delete-btn" onclick="deleteStudent(${index})">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+
+        tableBody.innerHTML += row;
+      });
+    }
+
+    // Delete Function
+    function deleteStudent(index){
+
+      // Remove student from array
+      students.splice(index, 1);
+
+      // Update Table
+      displayStudents();
+    }
+  </script>
+
+</body>
+</html>
